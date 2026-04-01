@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+>
+<head th:fragment="yee_head">
+    <!-- Basic page needs
+    ============================================ -->
+    <title>Yee-Shop</title>
+    <meta charset="utf-8">
+    <meta name="keywords" content="html5 template, best html5 template, best html template, html5 basic template, multipurpose html5 template, multipurpose html template, creative html templates, creative html5 templates" />
+    <meta name="description" content="SuperMarket is a powerful Multi-purpose HTML5 Template with clean and user friendly design. It is definite a great starter for any eCommerce web project." />
+    <meta name="author" content="Magentech">
+    <meta name="robots" content="index, follow" />
+   
+    <!-- Mobile specific metas
+    ============================================ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Favicon
+    ============================================ -->
+    <link rel="shortcut icon" type="image/png" th:href="@{/ico/favicon-16x16.png}"/>
+  
+   
+    <!-- Libs CSS
+    ============================================ -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap/css/bootstrap.min.css}">
+    <link th:href="@{/css/font-awesome/css/font-awesome.min.css}" rel="stylesheet">
+    <link th:href="@{/js/datetimepicker/bootstrap-datetimepicker.min.css}" rel="stylesheet">
+    <link th:href="@{/js/owl-carousel/owl.carousel.css}" rel="stylesheet">
+    <link th:href="@{/css/themecss/lib.css}" rel="stylesheet">
+    <link th:href="@{/js/jquery-ui/jquery-ui.min.css}" rel="stylesheet">
+    <link th:href="@{/js/minicolors/miniColors.css}" rel="stylesheet">
+    
+    <!-- Theme CSS
+    ============================================ -->
+    <link th:href="@{/css/themecss/so_searchpro.css}" rel="stylesheet">
+    <link th:href="@{/css/themecss/so_megamenu.css}" rel="stylesheet">
+    <link th:href="@{/css/themecss/so-categories.css}" rel="stylesheet">
+    <link th:href="@{/css/themecss/so-listing-tabs.css}" rel="stylesheet">
+    <link th:href="@{/css/themecss/so-category-slider.css}" rel="stylesheet">
+    <link th:href="@{/css/themecss/so-newletter-popup.css}" rel="stylesheet">
+
+    <link th:href="@{/css/footer/footer1.css}" rel="stylesheet">
+    <link th:href="@{/css/header/header1.css}" rel="stylesheet">
+    <link id="color_scheme" th:href="@{/css/theme.css}" rel="stylesheet"> 
+    <link th:href="@{/css/responsive.css}" rel="stylesheet">
+
+     <!-- Google web fonts
+    ============================================ -->
+    <link href='https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700' rel='stylesheet' type='text/css'>     
+    <style type="text/css">
+         body{font-family:'Poppins', sans-serif;}
+    </style>
+    <script src='https://kit.fontawesome.com/a076d05399.js' crossorigin='anonymous'></script>
+
+</head>
+
+<body class="common-home res layout-1">
+    
+    <div id="wrapper" class="wrapper-fluid banners-effect-3">
+    
+
+    <!-- Header Container  -->
+    <header th:fragment="yee_header" id="header" class=" typeheader-1">
+        
+        <!-- Header Top -->
+        <div class="header-top hidden-compact">
+            <div class="container">
+                <div class="row">
+                    <div class="header-top-left col-lg-7 col-md-8 col-sm-6 col-xs-4">
+                        <div class="hidden-md hidden-sm hidden-xs welcome-msg">Welcome to Project EC  made by: <span>GROUP2</span> </div>
+                        <ul class="top-link list-inline hidden-lg ">
+                            <li class="account" id="my_account">
+                                <a href="#" title="My Account " class="btn-xs dropdown-toggle" data-toggle="dropdown"> <span class="hidden-xs">My Account </span>  <span class="fa fa-caret-down"></span>
+                                </a>
+                                <ul th:if="${session.user==null}" class="dropdown-menu ">
+                                    <li><a th:href="@{/register}"><i class="fa fa-user"></i> Register</a></li>
+                                    <li ><a th:href="@{/login}"><i class="fa fa-pencil-square-o"></i> Login</a></li>
+                                    
+
+                                </ul>
+                                <ul th:unless="${session.user==null}" class="dropdown-menu ">
+                                    <li><a th:href="@{/login}"><i class="fa fa-user"></i> Log Out</a></li>
+                                    <li ><a th:text="${session.user.fullname}" th:href="@{/login}"><i class="fa fa-pencil-square-o"></i></a></li>
+                                </ul>
+                            </li>
+                        </ul>            
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        <!-- //Header Top -->
+
+        <!-- Header center -->
+        <div class="header-middle">
+            <div class="container">
+                <div class="row">
+                    <!-- Logo -->
+                    <div class="navbar-logo col-lg-2 col-md-3 col-sm-4 col-xs-12">
+                        <div class="logo"><a th:href="@{/home}"><img th:src="@{/image/catalog/img_1.png}" title="Your Store" alt="Your Store" /></a></div>
+                    </div>
+                    <!-- //end Logo -->
+
+                    
+                    <!-- Search -->
+                    <div class="col-lg-7 col-md-6 col-sm-5">
+                        <div class="search-header-w">
+                            <div class="icon-search hidden-lg hidden-md hidden-sm"><i class="fa fa-search"></i></div>                                
+                              
+                            <div id="sosearchpro" class="sosearchpro-wrapper so-search ">
+                                <div id="search0" class="search input-group form-group">
+                                    <div class="select_category filter_type  icon-select hidden-sm hidden-xs">
+                                        <select class="no-border" name="category_id" th:onchange="'location = this.value;'">
+                                            <option th:value="0">Tất cả loại</option>
+                                            <th:block th:each="cate,state:${cates}">
+                                            <option th:value="@{/product-list-by-cate/cid={cid}(cid=${cate.id})}" th:text="${cate.nameVN}" ></option>
+                                            </th:block>
+                                        </select>
+                                    </div>
+                                    <form th:action="@{/product/list-by-keywords}" method="post">
+                                    <input class="autosearch-input form-control" type="text" value="" size="50" autocomplete="off" placeholder="Nhập tên sản phẩm..." name="keywords">
+                            
+                                    <button type="submit" class="button-search btn btn-primary"><i class="fa fa-search"></i></button>
+                                    </form>
+                                </div>
+                                <!-- <input type="hidden" name="route" value="product/search" /> -->
+                        </div>
+                        </div>  
+                    </div>
+                    <!-- //end Search -->
+                    <div class="middle-right col-lg-3 col-md-3 col-sm-3">                  
+                        <!--cart-->
+                        <div th:replace="/cart/cart::yee_CartInner" class="shopping_cart">
+                        </div>
+                        <!--//cart-->
+
+                        <ul class="wishlist-comp hidden-md hidden-sm hidden-xs">
+                            <li class="compare hidden-xs"><a href="#" class="top-link-compare" title="So sánh "><i class="fa fa-refresh"></i></a>
+                            </li>
+                            <li class="wishlist hidden-xs"><a th:href="@{/product/wishlist}" id="wishlist-total" class="top-link-wishlist" title="Yêu thích (0) "><i class="fa fa-heart"></i></a>
+                            </li>
+                        </ul>
+
+                                            
+                        
+                    </div>
+                    
+                </div>
+
+            </div>
+        </div>
+        <!-- //Header center -->
+
+        <!-- Header Bottom -->
+        <div class="header-bottom hidden-compact">
+            <div class="container">
+                <div class="row">
+                    
+                    <div class="bottom1 menu-vertical col-lg-2 col-md-3 col-sm-3">
+                        <div class="responsive so-megamenu megamenu-style-dev ">
+                            <div class="so-vertical-menu ">
+                                <nav class="navbar-default">    
+                                    
+                                    <div class="container-megamenu vertical">
+                                        <div id="menuHeading">
+                                            <div class="megamenuToogle-wrapper">
+                                                <div class="megamenuToogle-pattern">
+                                                    <div class="container">
+                                                        <div>
+                                                            <span></span>
+                                                            <span></span>
+                                                            <span></span>
+                                                        </div>
+                                                        Tất cả loại                          
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                        <div class="navbar-header">
+                                            <button type="button" id="show-verticalmenu" data-toggle="collapse" class="navbar-toggle">      
+                                                <i class="fa fa-bars"></i>
+                                                <span>  Tất cả loại     </span>
+                                            </button>
+                                        </div>
+                                        <div class="vertical-wrapper" >
+                                            <span id="remove-verticalmenu" class="fa fa-times"></span>
+                                            <div class="megamenu-pattern">
+                                                <div class="container-mega">
+                                                    <ul class="megamenu">
+                                                        <th:block th:each="cate,state:${cates}">
+                                                            <li class="item-vertical">
+                                                                <p class="close-menu"></p>
+                                                                <a th:href="@{/product-list-by-cate/cid={cid}(cid=${cate.id})}" class="clearfix">
+                                                                    <img th:src="@{/image/catalog/menu/icons/4.png}" alt="icon">
+                                                                    <span th:text="${cate.nameVN}"></span>
+                                                                </a>
+                                                            </li>
+                                                        </th:block>
+                                                        
+
+                                                        <li class="item-vertical" style="display: none;">
+                                                            <p class="close-menu"></p>
+                                                            <a href="#" class="clearfix">
+                                                                 <img th:src="@{/image/catalog/menu/icons/ico11.png}" alt="icon">
+                                                                <span>Toys &amp; Hobbies </span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="item-vertical" style="display: none;">
+                                                            <p class="close-menu"></p>
+                                                            <a href="#" class="clearfix">
+                                                                 <img th:src="@{/image/catalog/menu/icons/ico12.png}" alt="icon">
+                                                                <span>Jewelry &amp; Watches</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="item-vertical" style="display: none;">
+                                                            <p class="close-menu"></p>
+                                                            <a href="#" class="clearfix">
+                                                                 <img th:src="@{/image/catalog/menu/icons/ico9.png}" alt="icon">
+                                                                <span>Home &amp; Lights</span>
+                                                            </a>
+                                                        </li>
+                                                        <li class="item-vertical" style="display: none;">
+                                                            <p class="close-menu"></p>
+                                                            <a href="#" class="clearfix">
+                                                                 <img th:src="@{/image/catalog/menu/icons/ico6.png}" alt="icon">
+                                                                <span>Metallurgy</span>
+                                                            </a>
+                                                        </li>
+                                                       
+                                                        <li class="loadmore">
+                                                            <i class="fa fa-plus-square-o"></i>
+                                                            <span class="more-view">More Categories</span>
+                                                        </li>
+                                                            
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </nav>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <!-- Main menu -->
+                    <div class="main-menu-w col-lg-10 col-md-9">
+                        <div class="responsive so-megamenu megamenu-style-dev">
+                            <nav class="navbar-default">
+                                <div class=" container-megamenu  horizontal open ">
+                                    <div class="navbar-header">
+                                        <button type="button" id="show-megamenu" data-toggle="collapse" class="navbar-toggle">
+                                            <span class="icon-bar"></span>
+                                            <span class="icon-bar"></span>
+                                            <span class="icon-bar"></span>
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="megamenu-wrapper">
+                                        <span id="remove-megamenu" class="fa fa-times"></span>
+                                        <div class="megamenu-pattern">
+                                            <div class="container-mega">
+                                                <ul class="megamenu" data-transition="slide" data-animationtime="250">
+                                                    <li class="home hover">
+                                                        <a th:href="@{/home}">Home </a>
+                                                        
+                                                    </li>  
+                                                                                                 
+                                                    <li class="">
+                                                        <p class="close-menu"></p>
+                                                        <a th:href="@{/about}" class="clearfix">
+                                                            <strong>Về chúng tôi</strong>
+                                         
+                                                        </a>
+                                            
+                                                    </li>
+                                                    <li class="">
+                                                        <p class="close-menu"></p>
+                                                        <a th:href="@{/contact}" class="clearfix">
+                                                            <strong>Contact</strong>
+                                                            <span class="label"></span>
+                                                        </a>
+                                                    </li>
+                                                    <!-- <li class="">
+                                                        <p class="close-menu"></p>
+                                                        <a href="#" class="clearfix">
+                                                            <strong>Site Map</strong>
+                                         
+                                                        </a>
+                                            
+                                                    </li>  -->
+                                                    <li th:if="${session.user != null}" class="with-sub-menu hover">
+                                                        <p class="close-menu"></p>
+                                                        <a href="#" class="clearfix">
+                                                            <strong>My Account</strong>
+                                                            <b class="caret"></b>
+                                                        </a>
+                                                        <div class="sub-menu" style="width: 30%; ">
+                                                            <div class="content" >
+                                                                <div class="row">
+                                                                    <div class="col-md-12">
+                                                                        <ul class="row-list">
+                                                                            <li><a class="subcategory_item" th:href="@{/user/change-password}">Change PassWord</a></li>
+                                                                            
+                                                                            <li><a class="subcategory_item" th:href="@{/user/change-info}">Your Profile</a></li>
+                                                                            <li><a class="subcategory_item" th:href="@{/order-history}">Order History</a></li>
+                                                                            <li><a class="subcategory_item" th:href="@{/user/order-items}">Ordered Products</a></li>
+
+                                                                        </ul>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                    
+                                                </ul>
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+                        </div>
+                    </div>
+                    <!-- //end Main menu -->
+                                      
+                    <div class="bottom3">                        
+                        <div class="telephone hidden-xs hidden-sm hidden-md">
+                            <ul class="blank"> 
+                                <li><a href="#"><i class="fa fa-truck"></i>track your order</a></li> 
+                                <li><a href="#"><i class="fa fa-phone-square"></i>Hotline (+123)4 567 890</a></li> 
+                            </ul>
+                        </div>  
+                        <div class="signin-w hidden-md hidden-sm hidden-xs">
+                            <ul class="signin-link blank">
+                                <li th:unless="${session.user==null}" class="log login"><i class="fa fa-lock"></i> <a th:text="${session.user.fullname}" class="link-lg" > </a> | <a th:href="@{/logout}">LogOut</a></li>                                
+                                <li th:if="${session.user==null}" class="log login"><i class="fa fa-lock"></i> <a class="link-lg" th:href="@{/login}">Login </a> or <a th:href="@{/register}">Register</a></li>                                
+                            </ul>                       
+                        </div>                  
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+    </header>
+    <!-- //Header Container  -->
+r>
+   
+
+
+
+    <!-- Footer Container -->
+<footer th:fragment="yee_footer" class="footer-container typefooter-1">
+    <!-- Footer Top Container -->
+    <div class="container">
+        <div class="row footer-top">
+            <!-- Mạng xã hội -->
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                <div class="socials-w">
+                    <h2>Kết nối với chúng tôi</h2>
+                    <ul class="socials">
+                        <li class="facebook">
+                            <a href="https://www.facebook.com/nptkeii" target="_blank">
+                                <i class="fab fa-facebook"></i><span>Facebook</span>
+                            </a>
+                        </li>
+                        <li class="twitter">
+                            <a href="https://discord.com/users/883981966293205003" target="_blank">
+                                <i class="fab fa-discord"></i><span>Discord</span>
+                            </a>
+                        </li>
+                        <li class="google_plus">
+                            <a href="#" target="_blank">
+                                <i class="fab fa-google-plus"></i><span>Google Plus</span>
+                            </a>
+                        </li>
+                        <li class="pinterest">
+                            <a href="#" target="_blank">
+                                <i class="fab fa-pinterest"></i><span>Pinterest</span>
+                            </a>
+                        </li>
+                        <li class="linkedin">
+                            <a href="#" target="_blank">
+                                <i class="fab fa-linkedin"></i><span>LinkedIn</span>
+                            </a>
+                        </li>
+                        <li class="skype">
+                            <a href="#" target="_blank">
+                                <i class="fab fa-skype"></i><span>Skype</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                <div class="module newsletter-footer1">
+                    <div class="newsletter">
+                        <div class="title-block">
+                            <div class="page-heading font-title">
+                                Đăng ký nhận bản tin
+                            </div>
+                        </div>
+
+                        <div class="block_content">
+                            <form method="post" id="signup" name="signup"
+                                  class="form-group form-inline signup send-mail">
+                                <div class="form-group">
+                                    <div class="input-box">
+                                        <input type="email"
+                                               placeholder="Nhập địa chỉ email của bạn..."
+                                               class="form-control"
+                                               id="txtemail"
+                                               name="txtemail"
+                                               size="55">
+                                    </div>
+                                    <div class="subcribe">
+                                        <button class="btn btn-primary btn-default font-title"
+                                                type="submit"
+                                                onclick="return subscribe_newsletter();"
+                                                name="submit">
+                                            Đăng ký
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <!--/.modcontent-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Footer Top Container -->
+
+    <!-- Footer Middle -->
+    <div class="footer-middle">
+        <div class="container">
+            <div class="row">
+                <!-- Thông tin cửa hàng -->
+                <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-infos">
+                    <div class="infos-footer">
+                        <a href="#"><img th:src="@{/image/catalog/logomix.png}" alt="logo"></a>
+                        <ul class="menu">
+                            <li class="adres">01 Võ Văn Ngân, TP Thủ Đức, TP Hồ Chí Minh</li>
+                            <li class="phone">+84 999 999 999</li>
+                            <li class="mail">
+                                <a href="mailto:yeebypass@gmail.com">yeebypass@gmail.com</a>
+                            </li>
+                            <li class="time">Thời gian mở cửa: 24/7</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Thông tin -->
+                <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-style">
+                    <div class="box-information box-footer">
+                        <div class="module clearfix">
+                            <h3 class="modtitle">Thông tin</h3>
+                            <div class="modcontent">
+                                <ul class="menu">
+                                    <li><a href="#">Giới thiệu</a></li>
+                                    <li><a href="#">Câu hỏi thường gặp</a></li>
+                                    <li><a href="#">Bảo hành & Dịch vụ</a></li>
+                                    <li><a href="#">Hỗ trợ 24/7</a></li>
+                                    <li><a href="#">Đăng ký sản phẩm</a></li>
+                                    <li><a href="#">Hỗ trợ sản phẩm</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cộng đồng -->
+                <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-style">
+                    <div class="box-account box-footer">
+                        <div class="module clearfix">
+                            <h3 class="modtitle">Cộng đồng</h3>
+                            <div class="modcontent">
+                                <ul class="menu">
+                                    <li><a href="#">Chương trình thưởng</a></li>
+                                    <li><a href="#">Diễn đàn</a></li>
+                                    <li><a href="#">Blog</a></li>
+                                    <li><a href="#">Khuyến mãi</a></li>
+                                    <li><a href="#">Hỏi đáp</a></li>
+                                    <li><a href="#">Mạng xã hội</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hỗ trợ -->
+                <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-clear">
+                    <div class="box-service box-footer">
+                        <div class="module clearfix">
+                            <h3 class="modtitle">Hỗ trợ</h3>
+                            <div class="modcontent">
+                                <ul class="menu">
+                                    <li><a href="#">Trung tâm liên hệ</a></li>
+                                    <li><a href="#">Bảo hiểm</a></li>
+                                    <li><a href="#">Địa chỉ trung tâm</a></li>
+                                    <li><a href="#">Hỗ trợ kỹ thuật</a></li>
+                                    <li><a href="#">Chăm sóc khách hàng</a></li>
+                                    <li><a href="#">Trung tâm dịch vụ</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ -->
+                <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-style">
+                    <div class="box-service box-footer">
+                        <div class="module clearfix">
+                            <h3 class="modtitle">Dịch vụ</h3>
+                            <div class="modcontent">
+                                <ul class="menu">
+                                    <li><a href="#">Liên hệ</a></li>
+                                    <li><a href="#">Đổi trả</a></li>
+                                    <li><a href="#">Hỗ trợ</a></li>
+                                    <li><a href="#">Sơ đồ website</a></li>
+                                    <li><a href="#">Chăm sóc khách hàng</a></li>
+                                    <li><a href="#">Liên kết khác</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thương hiệu -->
+                <div class="col-lg-2 col-md-4 col-sm-4 col-xs-12 col-style">
+                    <div class="box-service box-footer">
+                        <div class="module clearfix">
+                            <h3 class="modtitle">Thương hiệu</h3>
+                            <div class="modcontent">
+                                <ul class="menu">
+                                    <li><a href="#">Apple</a></li>
+                                    <li><a href="#">Samsung</a></li>
+                                    <li><a href="#">Oppo</a></li>
+                                    <li><a href="#">Redmi</a></li>
+                                    <li><a href="#">Huawei</a></li>
+                                    <li><a href="#">Vsmart</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<div class="container">
+    <div class="row">
+        <div class="footer-b">
+            <div class="bottom-cont">
+                <a href="#">
+                    <img th:src="@{/image/catalog/demo/payment/pay1.jpg}" alt="phương thức thanh toán">
+                </a>
+
+                <ul class="footer-links">
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Chăm sóc khách hàng</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách giao hàng</a></li>
+                    <li><a href="#">Đơn hàng & đổi trả</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                </ul>
+
+                <p>
+                    YEE SHOP tập trung xây dựng dịch vụ khách hàng khác biệt với chất lượng vượt trội,
+                    phù hợp với văn hóa lấy khách hàng làm trung tâm trong mọi suy nghĩ và hành động của công ty.
+                    Với lĩnh vực kinh doanh chính là điện thoại di động, YEE SHOP hợp tác với nhiều thương hiệu lớn
+                    như Apple, Samsung, Oppo, v.v.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="col-lg-12 col-xs-12 payment-w">
+                <img th:src="@{/image/catalog/demo/payment/payment.png}" alt="thanh toán">
+            </div>
+        </div>
+        <div class="copyright-w">
+            <div class="container">
+                <div class="copyright">
+                    Giao diện được thiết kế bởi
+                    <a href="https://www.facebook.com/nptkeii" target="_blank">XiaoYi - Group 2</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back To Top -->
+    <div class="back-to-top"><i class="fa fa-angle-up"></i></div>
+</footer>
+
+    <!-- //end Footer Container -->
+
+    </div>
+   
+
+<!-- End Color Scheme
+============================================ -->
+
+
+
+<!-- Include Libs & Plugins
+============================================ -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script type="text/javascript" th:src="@{/js/jquery-2.2.4.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/bootstrap.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/owl-carousel/owl.carousel.js}"></script>
+<script type="text/javascript" th:src="@{/js/slick-slider/slick.js}"></script>
+<script type="text/javascript" th:src="@{/js/themejs/libs.js"}></script>
+<script type="text/javascript" th:src="@{/js/unveil/jquery.unveil.js}"></script>
+<script type="text/javascript" th:src="@{/js/countdown/jquery.countdown.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/dcjqaccordion/jquery.dcjqaccordion.2.8.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/datetimepicker/moment.js}"></script>
+<script type="text/javascript" th:src="@{/js/datetimepicker/bootstrap-datetimepicker.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/jquery-ui/jquery-ui.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/modernizr/modernizr-2.6.2.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/minicolors/jquery.miniColors.min.js}"></script>
+
+<!-- Theme files
+============================================ -->
+
+<script type="text/javascript" th:src="@{/js/themejs/application.js}"></script>
+
+<script type="text/javascript" th:src="@{/js/themejs/homepage.js}"></script>
+
+<script type="text/javascript" th:src="@{/js/themejs/toppanel.js}"></script>
+<script type="text/javascript" th:src="@{/js/themejs/so_megamenu.js}"></script>
+<script type="text/javascript" th:src="@{/js/themejs/addtocart.js}"></script>  
+
+
+
+
+</body>
+</html>

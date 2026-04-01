@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="index :: yee_head"></head>
+
+<body class=" res layout-1">
+    
+    <div id="wrapper" class="wrapper-fluid banners-effect-5">
+    
+
+    <!-- Header Container  -->
+    <header th:replace="/layout/header :: yee_header1"  id="header" class=" typeheader-1">
+        
+        
+    </header>
+    <!-- //Header Container  -->
+    
+   	<!-- Main Container  -->
+	<div class="main-container container">
+		<ul class="breadcrumb">
+			<li><a href="#"><i class="fa fa-home"></i></a></li>
+			<li><a href="#">Thanh toán</a></li>
+			
+		</ul>
+		
+		<div class="row">
+			<!--Middle Part Start-->
+			<div id="content" class="col-sm-12">
+			  <h2 class="title">Thanh toán</h2>
+			  <div class="so-onepagecheckout row">
+				<form th:action="@{/check-out}" th:object="${order}" enctype="multipart/form-data" class="form-horizontal" method="post">
+				<div class="col-left col-sm-3">
+				  <div class="panel panel-default">
+					<div class="panel-heading">
+					  <h4 class="panel-title"><i class="fa fa-user"></i> Thông tin cá nhân của bạn</h4>
+					</div>
+					  <div class="panel-body">
+							<fieldset id="account">
+							  <div class="form-group required">
+								<label for="input-payment-firstname" class="control-label">Tên người dùng</label>
+								<input type="text" th:value="${session.user.id}" class="form-control" id="input-payment-firstname" placeholder="User Name" value="" name="user.id" readonly>
+							  </div>
+							  <div class="form-group required">
+								<label for="input-payment-telephone" class="control-label">Người nhận</label>
+								<input type="text" class="form-control" id="input-payment-telephone" placeholder="Người nhận" value="" name="rpeople">
+							  </div>
+							  <div class="form-group required">
+								<label for="input-payment-lastname" class="control-label">Ngày đặt hàng</label>
+								<input type="text" th:value="${#dates.format(#dates.createNow(), 'dd/MM/yyyy')}" class="form-control" id="input-payment-lastname" placeholder="10/11/2022" value="" name="orderDate" readonly>
+							  </div>
+							  <div class="form-group required">
+								<label for="input-payment-telephone" class="control-label">Số điện thoại</label>
+								<input type="text" th:value="${session.user.telephone}" class="form-control" id="input-payment-telephone" placeholder="Số điện thoại" value="" name="telephone">
+							  </div>
+							  <div class="form-group required">
+								<label for="input-payment-email" class="control-label" required>Địa chỉ</label>
+								<input style="font-size:12px; height: 50px;" type="text" id="adr"  class="form-control" placeholder="Địa chỉ" name="address">
+							  </div>
+							  <div class="form-group required">
+								<label for="input-payment-email" class="control-label">Tổng</label>
+								<input type="text" th:value="${#numbers.formatInteger(cartAmount,3,'POINT')}"  class="form-control" id="input-payment-email" placeholder="30.000.000" name="toTal" readonly>
+							  </div>
+							  <div class="form-group">
+								<label for="input-payment-fax" class="control-label">Ghi chú</label>
+								<input type="text" class="form-control" id="input-payment-fax" placeholder="Note..." name="description">
+							  </div>
+							</fieldset>
+						  </div>
+				  </div>
+				</div>
+				<div class="col-right col-sm-9">
+				  <div class="row">
+					<div class="col-sm-12">
+					  <div class="panel panel-default">
+						<div class="panel-heading">
+						  <h4 class="panel-title"><i class="fa fa-shopping-cart"></i> Giỏ hàng</h4>
+						</div>
+						  <div class="panel-body">
+							<div class="table-responsive">
+							  <table class="table table-bordered">
+								<thead>
+								  <tr>
+									<td class="text-center">Ảnh</td>
+									<td class="text-left">Tên sản phẩm</td>
+									<td class="text-left">Số lượng</td>
+									<td class="text-right">Đơn giá</td>
+									<td class="text-right">Giá sau giảm</td>
+									<td class="text-right">Tổng cộng</td>
+								  </tr>
+								</thead>
+								<tbody>
+								  <tr th:each="item,state:${cartItems}">
+									<td class="text-center"><a th:href="@{/product-detail/pid={id}(id=${item.id})}"><img width="60px" th:src="@{${'/images/'+item.image}}" alt="Xitefun" title="Xitefun" class="img-thumbnail"></a></td>
+									<td class="text-left"><a th:href="@{/product-detail/pid={id}(id=${item.id})}" th:text="${item.name} + '( - '+ ${#numbers.formatInteger(item.discount*100,1,'POINT')}+'% )'">Xiao Yi</a></td>
+									<td class="text-left"><div class="input-group btn-block" style="min-width: 100px;">
+										<input type="text" id="qty-update" name="quantity" th:value="${item.quantity}" size="1" class="form-control">
+										<span class="input-group-btn">
+										<button type="submit" th:attr="data-id=${item.id}" data-toggle="tooltip" title="Cập nhật" class="btn btn-primary btn-update-cart-item"><i class="fa fa-refresh"></i></button>
+										<button type="button" th:attr="data-id=${item.id}" data-toggle="tooltip" title="Xóa" class="btn btn-danger btn-cart-item-remove" onClick=""><i class="fa fa-times-circle"></i></button>
+										</span></div></td>
+									<td class="text-right" th:text="${#numbers.formatInteger(item.unitPrice,3,'POINT')}"></td>
+									<td class="text-right" th:text="${#numbers.formatInteger(item.unitPrice*(1-item.discount),3,'POINT')}" ></td>
+									<td class="text-right" th:text="${#numbers.formatInteger(item.unitPrice*(1-item.discount),3,'POINT')}" ></td>
+
+								  </tr>
+								</tbody>
+								<tfoot>
+								  <tr>
+									<td class="text-right" colspan="5"><strong>Tạm tính:</strong></td>
+									<td class="text-right" th:text="${#numbers.formatInteger(cartAmount,3,'POINT')}">$93.73</td>
+								  </tr>
+								  <tr>
+									<td class="text-right" colspan="5"><strong>Phí vận chuyển:</strong></td>
+									<td class="text-right">0</td>
+								  </tr>
+								  <tr>
+									<td class="text-right" colspan="5"><strong>Tổng:</strong></td>
+									<td class="text-right" th:text="${#numbers.formatInteger(cartAmount,3,'POINT')}">$121.85</td>
+								  </tr>
+								</tfoot>
+							  </table>
+							  <div class="panel-group" id="accordion">
+								<div class="panel panel-default">
+									<div class="panel-heading">
+										<h4 class="panel-title">
+											<a href="#collapse-shipping" class="accordion-toggle collapsed" data-toggle="collapse" data-parent="#accordion" aria-expanded="false">Shipping Destination
+												
+												<i class="fa fa-caret-down"></i>
+											</a>
+										</h4>
+									</div>
+									<div id="collapse-shipping" class="panel-collapse collapse" aria-expanded="false" style="height: 0px;">
+										<div class="panel-body">
+											<p>Nhập địa chỉ của bạn để nhận được ước tính phí vận chuyển.</p>
+											<div class="form-horizontal">
+												<div class="form-group required">
+													<label class="col-sm-2 control-label" for="input-country">Tỉnh/Thành phố</label>
+													<div class="col-sm-10">
+														<select name="country_id" id="city" class="form-control">
+															<option value=""> --- Vui lòng chọn --- </option>
+														</select>
+													</div>
+												</div>
+												<div class="form-group required">
+													<label class="col-sm-2 control-label" for="input-zone">Quận/Huyện
+													</label>
+													<div class="col-sm-10">
+														<select name="zone_id" id="district" class="form-control">
+															<option value=""> --- Vui lòng chọn --- </option>
+														</select>
+													</div>
+												</div>
+												<div class="form-group required">
+													<label class="col-sm-2 control-label" for="input-zone">Phường/Xã
+													</label>
+													<div class="col-sm-10">
+														<select name="zone_id" id="ward" class="form-control">
+															<option value=""> --- Vui lòng chọn --- </option>
+														</select>
+													</div>
+												</div>
+												<button type="button" onclick="myFunction()" id="button-quote" data-loading-text="Loading..." class="btn btn-primary">Xác nhận địa chỉ</button>
+											</div>
+										</div>
+									</div>
+								</div>
+								</div>
+							  <label class="control-label" for="confirm_agree">
+								<input type="checkbox" checked="checked" value="1" required="" class="validate required" id="confirm_agree" name="confirm agree">
+								<span>Tôi đã đọc và đồng ý với <a class="agree" href="#"><b>Điều khoản &amp; Điều kiện</b></a></span> </label>
+							  <div class="buttons">
+								<div class="pull-right">
+									<input type="submit" class="btn btn-primary" id="button-confirm" value="Xác nhận đơn hàng">
+								</div>
+							  </div>
+							</div>
+						  </div>  
+					  </div>
+					</div>
+				  </div>
+				</div>
+				</form>
+			  </div>
+			</div>
+			<!--Middle Part End -->
+			
+		</div>
+	</div>
+	<!-- //Main Container -->
+
+   <!-- Footer Container -->
+   <footer th:replace="index :: yee_footer" class="footer-container typefooter-1"></footer>
+   <!-- //end Footer Container -->
+<!-- End Color Scheme
+============================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
+    <script>
+    var citis = document.getElementById("city");
+    var districts = document.getElementById("district");
+    var wards = document.getElementById("ward");
+    var Parameter = {
+      url: "https://raw.githubusercontent.com/kenzouno1/DiaGioiHanhChinhVN/master/data.json", 
+      method: "GET", 
+      responseType: "application/json", 
+    };
+    var promise = axios(Parameter);
+    promise.then(function (result) {
+      renderCity(result.data);
+    });
+    
+    function renderCity(data) {
+      for (const x of data) {
+        citis.options[citis.options.length] = new Option(x.Name, x.Name);
+		console.log(x.Id + " : "+x.Name);
+      }
+      citis.onchange = function (){
+        district.length = 1;
+        ward.length = 1;
+        if(this.value != ""){
+          const result = data.filter(n => n.Name === this.value);
+    
+          for (const k of result[0].Districts) {
+            district.options[district.options.length] = new Option(k.Name, k.Name);
+          }
+        }
+      };
+      district.onchange = function () {
+        ward.length = 1;
+        const dataCity = data.filter((n) => n.Name === citis.value);
+        if (this.value != "") {
+          const dataWards = dataCity[0].Districts.filter(n => n.Name === this.value)[0].Wards;
+    
+          for (const w of dataWards) {
+            wards.options[wards.options.length] = new Option(w.Name, w.Name);
+          }
+        }
+      };
+    }
+	function myFunction(){
+		//let prv = document.getElementById("city").value;
+		let price=0,sprice=0;
+		let prv=document.getElementById("city");
+		let dst=document.getElementById("district");
+		let ward=document.getElementById("ward");
+		let adr=document.getElementById("adr");
+		adr.value=prv.value+", "+dst.value+", "+ward.value;
+		console.log(adr.value);
+		}
+    </script>
+
+
+<!-- Include Libs & Plugins
+============================================ -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script type="text/javascript" th:src="@{/js/jquery-2.2.4.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/bootstrap.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/owl-carousel/owl.carousel.js}"></script>
+<script type="text/javascript" th:src="@{/js/slick-slider/slick.js}"></script>
+<script type="text/javascript" th:src="@{/js/themejs/libs.js}"></script>
+<script type="text/javascript" th:src="@{/js/unveil/jquery.unveil.js}"></script>
+<script type="text/javascript" th:src="@{/js/countdown/jquery.countdown.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/dcjqaccordion/jquery.dcjqaccordion.2.8.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/datetimepicker/moment.js}"></script>
+<script type="text/javascript" th:src="@{/js/datetimepicker/bootstrap-datetimepicker.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/jquery-ui/jquery-ui.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/modernizr/modernizr-2.6.2.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/minicolors/jquery.miniColors.min.js}"></script>
+
+<!-- Theme files
+============================================ -->
+
+<script type="text/javascript" th:src="@{/js/themejs/application.js}"></script>
+
+<script type="text/javascript" th:src="@{/js/themejs/homepage.js}"></script>
+
+<script type="text/javascript" th:src="@{/js/themejs/toppanel.js}"></script>
+<script type="text/javascript" th:src="@{/js/themejs/so_megamenu.js}"></script>
+<script type="text/javascript" th:src="@{/js/themejs/addtocart.js}"></script> 
+
+</body>
+</html>
